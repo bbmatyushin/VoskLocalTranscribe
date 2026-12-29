@@ -16,7 +16,7 @@ BLOCK_SIZE = 8000    # Размер блока аудио (0.5 сек при 16 
 
 def main():
     parser = argparse.ArgumentParser(description="Распознавание речи с микрофона")
-    parser.add_argument("--device", type=int, help="Индекс микрофона из python -m sounddevice")
+    parser.add_argument("--device", type=int, default=1, help="Индекс микрофона из python -m sounddevice (по умолчанию: %(default)s)")
     output_mode = parser.add_mutually_exclusive_group()
     output_mode.add_argument("--console", action="store_true", help="Выводить текст в консоль вместо активного окна")
     output_mode.add_argument("--no-terminal", action="store_true", help="Не вводить текст в терминальные окна")
