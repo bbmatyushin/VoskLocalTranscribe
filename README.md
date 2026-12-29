@@ -19,6 +19,12 @@
 
 3. Если выбрали другую модель (например, `vosk-model-small-ru-0.22`), распакуйте её в ту же папку `models` и замените имя модели в `MODEL_PATH` в [`run_transcribe.py`](run_transcribe.py).
 
+## Пакеты для запуска
+
+```
+pip install vosk sounddevice
+```
+
 ## Как узнать номер микрофона для `--device`
 
 Откройте PowerShell в папке проекта и выполните:
