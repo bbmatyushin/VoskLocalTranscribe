@@ -68,7 +68,7 @@ class WindowsTextOutput:
                 return False
 
         # KEYEVENTF_UNICODE принимает единицы UTF-16, включая суррогатные пары.
-        utf16 = (text + " ").encode("utf-16-le")
+        utf16 = text.encode("utf-16-le")
         events = (Input * len(utf16))()
         for i in range(0, len(utf16), 2):
             code = int.from_bytes(utf16[i:i + 2], "little")

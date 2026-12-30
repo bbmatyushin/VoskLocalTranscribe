@@ -1,4 +1,5 @@
 models/vosk*
+/run_transcribe.bat
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

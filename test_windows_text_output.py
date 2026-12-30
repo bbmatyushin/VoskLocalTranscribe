@@ -18,15 +18,15 @@ class WindowsTextOutputTests(unittest.TestCase):
         name.value = "Notepad"
         return len(name.value)
 
-    def test_types_unicode_with_space_and_paired_events(self):
+    def test_types_unicode_without_trailing_space_and_with_paired_events(self):
         self.assertTrue(self.output.write("я😀"))
         count, events, size = self.output.send.call_args.args
-        self.assertEqual(count, 8)
+        self.assertEqual(count, 6)
         self.assertEqual(size, ctypes.sizeof(Input))
         self.assertEqual([event.kind for event in events], [1] * count)
         self.assertEqual([event.data.keyboard.scan for event in events[::2]],
-                         [0x044F, 0xD83D, 0xDE00, 0x20])
-        self.assertEqual([event.data.keyboard.flags for event in events], [4, 6] * 4)
+                         [0x044F, 0xD83D, 0xDE00])
+        self.assertEqual([event.data.keyboard.flags for event in events], [4, 6] * 3)
 
     @staticmethod
     def terminal_class(_window, name, _size):
@@ -43,7 +43,7 @@ class WindowsTextOutputTests(unittest.TestCase):
         self.output.class_name.side_effect = self.terminal_class
         self.assertTrue(self.output.write("да\r\nнет\x1b\t"))
         _, events, _ = self.output.send.call_args.args
-        self.assertEqual("".join(chr(e.data.keyboard.scan) for e in events[::2]), "да нет ")
+        self.assertEqual("".join(chr(e.data.keyboard.scan) for e in events[::2]), "да нет")
         self.assertTrue(all(e.data.keyboard.vk == 0 for e in events))
 
     def test_does_not_type_if_foreground_changed(self):
